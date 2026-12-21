@@ -56,12 +56,10 @@ const RoomsManagementPage = () => {
   const [feedback, setFeedback] = useState({ type: '', text: '' });
   const toastTimerRef = useRef(null);
 
-  // Modal Dãy trọ
   const [houseModalOpen, setHouseModalOpen] = useState(false);
   const [editingHouse, setEditingHouse] = useState(null);
   const [houseForm, setHouseForm] = useState(INITIAL_HOUSE_FORM);
 
-  // Modal Phòng trọ
   const [roomModalOpen, setRoomModalOpen] = useState(false);
   const [editingRoom, setEditingRoom] = useState(null);
   const [roomForm, setRoomForm] = useState(INITIAL_ROOM_FORM);
@@ -98,7 +96,6 @@ const RoomsManagementPage = () => {
     return { houses: nextHouses, rooms: nextRooms };
   }, [selectedHouseId, statusFilter, searchTerm]);
 
-  // Thống kê nhanh
   const summary = {
     total: rooms.length,
     available: rooms.filter((r) => r.status === 'Trống').length,
@@ -106,7 +103,6 @@ const RoomsManagementPage = () => {
     maintenance: rooms.filter((r) => r.status === 'Đang sửa').length,
   };
 
-  // --- Xử lý Dãy trọ ---
   const openCreateHouse = () => {
     setEditingHouse(null);
     setHouseForm(INITIAL_HOUSE_FORM);
@@ -162,7 +158,6 @@ const RoomsManagementPage = () => {
     }
   };
 
-  // --- Xử lý Phòng trọ ---
   const openCreateRoom = () => {
     if (houses.length === 0) {
       showMessage('error', 'Bạn cần tạo ít nhất 1 dãy trọ trước khi thêm phòng');
@@ -260,7 +255,6 @@ const RoomsManagementPage = () => {
 
   return (
     <main className="tv3-container">
-      {/* Header */}
       <header className="tv3-header">
         <div>
           <h1>Quản lý Dãy trọ & Phòng trọ</h1>
@@ -287,7 +281,6 @@ const RoomsManagementPage = () => {
         </div>
       )}
 
-      {/* Thống kê nhanh */}
       <section className="tv3-stats-grid" aria-label="Thống kê phòng">
         <div className="tv3-stat-card">
           <div className="tv3-stat-label">Tổng số phòng hiển thị</div>
@@ -307,7 +300,6 @@ const RoomsManagementPage = () => {
         </div>
       </section>
 
-      {/* Khu vực chọn Dãy trọ */}
       <h2 className="tv3-section-title">Danh sách Dãy trọ ({houses.length})</h2>
       <div className="tv3-houses-bar">
         <div
@@ -357,7 +349,6 @@ const RoomsManagementPage = () => {
         ))}
       </div>
 
-      {/* Thanh tìm kiếm & lọc trạng thái phòng */}
       <div className="tv3-filter-bar">
         <input
           type="text"
@@ -381,7 +372,6 @@ const RoomsManagementPage = () => {
         </div>
       </div>
 
-      {/* Danh sách Phòng */}
       {loading ? (
         <p>Đang tải danh sách phòng...</p>
       ) : rooms.length === 0 ? (
@@ -450,7 +440,6 @@ const RoomsManagementPage = () => {
         </div>
       )}
 
-      {/* MODAL THÊM / SỬA DÃY TRỌ */}
       {houseModalOpen && (
         <div className="tv3-modal-backdrop" onClick={() => setHouseModalOpen(false)}>
           <div className="tv3-modal" onClick={(e) => e.stopPropagation()}>
@@ -546,7 +535,6 @@ const RoomsManagementPage = () => {
         </div>
       )}
 
-      {/* MODAL THÊM / SỬA PHÒNG TRỌ */}
       {roomModalOpen && (
         <div className="tv3-modal-backdrop" onClick={() => setRoomModalOpen(false)}>
           <div className="tv3-modal" onClick={(e) => e.stopPropagation()}>

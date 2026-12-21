@@ -4,7 +4,6 @@ import axiosClient from '../api/axiosClient';
 const prefix = axiosClient.defaults?.baseURL?.endsWith('/api') ? '' : '/api';
 
 export const roomApi = {
-  // Quản lý Dãy trọ
   getHouses: async () => {
     const res = await axiosClient.get(`${prefix}/houses`);
     return res.data;
@@ -22,7 +21,6 @@ export const roomApi = {
     return res.data;
   },
 
-  // Quản lý Phòng trọ
   getRooms: async ({ houseId = '', status = '', search = '' } = {}) => {
     const params = {};
     if (houseId) params.houseId = houseId;
@@ -49,7 +47,6 @@ export const roomApi = {
   },
 };
 
-// Redux Toolkit quản lý state nghiệp vụ Dãy trọ & Phòng trọ (không tạo thêm file mới)
 const roomSlice = createSlice({
   name: 'roomManagement',
   initialState: {

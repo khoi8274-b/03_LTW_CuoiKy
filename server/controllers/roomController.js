@@ -5,7 +5,6 @@ import Contract from '../models/Contract.js';
 
 const VALID_STATUSES = ['Trống', 'Đang thuê', 'Đang sửa'];
 
-// [GET] /api/rooms - Lấy danh sách phòng của chủ trọ (chỉ phòng thuộc dãy trọ của mình)
 export const getLandlordRooms = async (req, res, next) => {
   try {
     const ownerId = req.user._id || req.user.id;
@@ -48,7 +47,6 @@ export const getLandlordRooms = async (req, res, next) => {
   }
 };
 
-// [POST] /api/rooms - Thêm phòng trọ mới
 export const createRoom = async (req, res, next) => {
   try {
     const ownerId = req.user._id || req.user.id;
@@ -115,7 +113,6 @@ export const createRoom = async (req, res, next) => {
   }
 };
 
-// [PUT] /api/rooms/:id - Cập nhật thông tin phòng
 export const updateRoom = async (req, res, next) => {
   try {
     const ownerId = req.user._id || req.user.id;
@@ -193,7 +190,6 @@ export const updateRoom = async (req, res, next) => {
   }
 };
 
-// [PATCH] /api/rooms/:id/status - Đổi nhanh trạng thái phòng
 export const updateRoomStatus = async (req, res, next) => {
   try {
     const ownerId = req.user._id || req.user.id;
@@ -224,7 +220,6 @@ export const updateRoomStatus = async (req, res, next) => {
   }
 };
 
-// [DELETE] /api/rooms/:id - Xóa phòng (chặn nếu đang thuê hoặc có hợp đồng hiệu lực)
 export const deleteRoom = async (req, res, next) => {
   try {
     const ownerId = req.user._id || req.user.id;

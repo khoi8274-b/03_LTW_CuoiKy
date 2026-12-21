@@ -8,7 +8,6 @@ const toNonNeg = (val, fallback) => {
   return Number.isFinite(num) && num >= 0 ? num : fallback;
 };
 
-// [GET] /api/houses - Lấy danh sách dãy trọ của chủ trọ kèm thống kê số phòng
 export const getLandlordHouses = async (req, res, next) => {
   try {
     const ownerId = req.user._id || req.user.id;
@@ -52,7 +51,6 @@ export const getLandlordHouses = async (req, res, next) => {
   }
 };
 
-// [POST] /api/houses - Tạo dãy trọ mới
 export const createHouse = async (req, res, next) => {
   try {
     const ownerId = req.user._id || req.user.id;
@@ -84,7 +82,6 @@ export const createHouse = async (req, res, next) => {
   }
 };
 
-// [PUT] /api/houses/:id - Cập nhật dãy trọ & đơn giá điện/nước
 export const updateHouse = async (req, res, next) => {
   try {
     const ownerId = req.user._id || req.user.id;
@@ -120,7 +117,6 @@ export const updateHouse = async (req, res, next) => {
   }
 };
 
-// [DELETE] /api/houses/:id - Xóa dãy trọ (chặn nếu còn phòng đang thuê hoặc hợp đồng hiệu lực)
 export const deleteHouse = async (req, res, next) => {
   try {
     const ownerId = req.user._id || req.user.id;

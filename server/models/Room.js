@@ -65,7 +65,6 @@ const roomSchema = new mongoose.Schema(
   { timestamps: true }
 );
 
-// Tự động đồng bộ roomNumber và name trước khi kiểm tra dữ liệu
 roomSchema.pre("validate", function () {
   if (this.roomNumber && !this.name) {
     this.name = this.roomNumber;

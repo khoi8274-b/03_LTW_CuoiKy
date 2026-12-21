@@ -74,7 +74,6 @@
   font-size: 0.82rem;
 }
 
-/* Thống kê nhanh */
 .tv3-stats-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
@@ -104,7 +103,6 @@
 .tv3-text-blue { color: #2563eb; }
 .tv3-text-amber { color: #d97706; }
 
-/* Danh sách Dãy trọ */
 .tv3-section-title {
   font-size: 1.1rem;
   font-weight: 700;
@@ -174,7 +172,6 @@
   justify-content: flex-end;
 }
 
-/* Thanh lọc phòng */
 .tv3-filter-bar {
   display: flex;
   flex-wrap: wrap;
@@ -220,7 +217,6 @@
   border-color: #2563eb;
 }
 
-/* Grid Phòng */
 .tv3-rooms-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
@@ -324,7 +320,6 @@
   gap: 6px;
 }
 
-/* Modal */
 .tv3-modal-backdrop {
   position: fixed;
   inset: 0;
