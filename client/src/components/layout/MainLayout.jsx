@@ -206,7 +206,7 @@ const MainLayout = () => {
                 aria-controls="main-collapsible-nav"
               >
                 {navOpen ? <IconX size={16} /> : <IconMenu size={16} />}
-                <span>{navOpen ? 'Thu gọn tác vụ' : 'Mở thanh tác vụ'}</span>
+                <span>{navOpen ? 'Thu gọn menu' : 'Mở menu'}</span>
                 <ChevronVertical up={navOpen} />
               </button>
             </div>
@@ -311,11 +311,11 @@ const MainLayout = () => {
             onPointerUp={handleHandlePointerUp}
             aria-expanded={navOpen}
             aria-controls="main-collapsible-nav"
-            title={navOpen ? 'Bấm hoặc kéo lên để thu gọn thanh tác vụ' : 'Bấm hoặc kéo xuống để xem thanh tác vụ'}
+            title={navOpen ? 'Bấm hoặc kéo lên để thu gọn menu' : 'Bấm hoặc kéo xuống để mở menu'}
           >
             <span className="topbar-pull-grip" aria-hidden="true" />
             <ChevronVertical up={navOpen} />
-            <span>{navOpen ? 'Thu gọn menu' : 'Kéo / bấm mở menu'}</span>
+            <span>{navOpen ? 'Thu gọn menu' : 'Mở menu'}</span>
           </button>
         </div>
       </div>
