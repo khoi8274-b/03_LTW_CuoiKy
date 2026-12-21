@@ -194,16 +194,16 @@
   flex-shrink: 0;
   padding: 2px 10px;
   border-radius: 999px;
-  background: rgba(59, 130, 246, 0.16);
-  color: #60a5fa;
+  background: rgba(15, 118, 110, 0.16);
+  color: #2dd4bf;
   font-size: 0.78rem;
   font-weight: 600;
   font-variant-numeric: tabular-nums;
 }
 
 [data-theme='light'] .st-val {
-  background: #dbeafe;
-  color: #1e40af;
+  background: #ccfbf1;
+  color: #0f766e;
 }
 
 .st-sub {
@@ -266,10 +266,10 @@
 
 .st-segmented button.active,
 [data-theme='light'] .st-segmented button.active {
-  background: linear-gradient(135deg, #2563eb, #1d4ed8);
+  background: linear-gradient(135deg, #0f766e, #115e59);
   color: #ffffff;
   font-weight: 600;
-  box-shadow: 0 4px 14px rgba(37, 99, 235, 0.38);
+  box-shadow: 0 4px 14px rgba(15, 118, 110, 0.38);
 }
 
 .st-segmented button:active {
@@ -312,8 +312,8 @@
 
 .st-switch:checked,
 [data-theme='light'] .st-switch:checked {
-  background: #2563eb;
-  border-color: #1d4ed8;
+  background: #0f766e;
+  border-color: #115e59;
 }
 
 .st-switch:checked::after {
@@ -343,33 +343,33 @@
   width: 18px;
   height: 18px;
   border-radius: 50%;
-  background: #3b82f6;
+  background: #0f766e;
   border: 2.5px solid #ffffff;
-  box-shadow: 0 2px 8px rgba(37, 99, 235, 0.45);
+  box-shadow: 0 2px 8px rgba(15, 118, 110, 0.45);
   transition: transform 0.15s ease, background-color 0.15s ease;
 }
 
 [data-theme='light'] .st-group input[type='range']::-webkit-slider-thumb {
-  background: #2563eb;
+  background: #0f766e;
 }
 
 .st-group input[type='range']::-webkit-slider-thumb:hover {
   transform: scale(1.15);
-  background: #1d4ed8;
+  background: #115e59;
 }
 
 .st-group input[type='range']::-moz-range-thumb {
   width: 18px;
   height: 18px;
   border-radius: 50%;
-  background: #3b82f6;
+  background: #0f766e;
   border: 2.5px solid #ffffff;
-  box-shadow: 0 2px 8px rgba(37, 99, 235, 0.45);
+  box-shadow: 0 2px 8px rgba(15, 118, 110, 0.45);
   transition: transform 0.15s ease;
 }
 
 [data-theme='light'] .st-group input[type='range']::-moz-range-thumb {
-  background: #2563eb;
+  background: #0f766e;
 }
 
 /* Lưới 2 cột */
@@ -424,8 +424,8 @@
 
 .st-select:focus,
 .st-input:focus {
-  border-color: #2563eb;
-  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.22);
+  border-color: #0f766e;
+  box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.22);
 }
 
 /* Nhóm nút ảnh nền */
@@ -480,15 +480,15 @@
 
 .st-btn:hover {
   transform: translateY(-1px);
-  border-color: #3b82f6;
-  background: rgba(59, 130, 246, 0.16);
+  border-color: #0f766e;
+  background: rgba(15, 118, 110, 0.16);
   box-shadow: 0 4px 12px rgba(15, 23, 42, 0.18);
 }
 
 [data-theme='light'] .st-btn:hover {
-  background: #eff6ff;
-  border-color: #2563eb;
-  color: #1d4ed8;
+  background: #f0fdfa;
+  border-color: #0f766e;
+  color: #115e59;
 }
 
 .st-btn:active {
@@ -496,43 +496,43 @@
 }
 
 .st-btn-upload {
-  background: rgba(37, 99, 235, 0.16);
-  border-color: rgba(59, 130, 246, 0.5);
-  color: #60a5fa;
+  background: rgba(15, 118, 110, 0.16);
+  border-color: rgba(15, 118, 110, 0.5);
+  color: #2dd4bf;
 }
 
 [data-theme='light'] .st-btn.st-btn-upload {
-  background: #eff6ff;
-  border-color: #2563eb;
-  color: #1d4ed8;
+  background: #f0fdfa;
+  border-color: #0f766e;
+  color: #115e59;
 }
 
 .st-btn-upload:hover {
-  background: rgba(37, 99, 235, 0.28);
-  border-color: #3b82f6;
+  background: rgba(15, 118, 110, 0.28);
+  border-color: #0f766e;
 }
 
 [data-theme='light'] .st-btn.st-btn-upload:hover {
-  background: #dbeafe;
-  border-color: #1d4ed8;
-  color: #1e40af;
+  background: #ccfbf1;
+  border-color: #115e59;
+  color: #0f766e;
 }
 
 .st-btn-primary,
 [data-theme='light'] .st-btn.st-btn-primary {
-  background: linear-gradient(135deg, #2563eb, #1d4ed8) !important;
-  border-color: #1d4ed8 !important;
+  background: linear-gradient(135deg, #0f766e, #115e59) !important;
+  border-color: #115e59 !important;
   color: #ffffff !important;
   font-weight: 600;
-  box-shadow: 0 4px 14px rgba(37, 99, 235, 0.35);
+  box-shadow: 0 4px 14px rgba(15, 118, 110, 0.35);
 }
 
 .st-btn-primary:hover,
 [data-theme='light'] .st-btn.st-btn-primary:hover {
-  background: linear-gradient(135deg, #1d4ed8, #1e40af) !important;
-  border-color: #1e40af !important;
+  background: linear-gradient(135deg, #115e59, #0f766e) !important;
+  border-color: #0f766e !important;
   color: #ffffff !important;
-  box-shadow: 0 6px 18px rgba(37, 99, 235, 0.45);
+  box-shadow: 0 6px 18px rgba(15, 118, 110, 0.45);
 }
 
 .st-btn-danger {
@@ -599,24 +599,24 @@
 }
 
 .st-presets button:hover:not(.active) {
-  border-color: #3b82f6;
-  background: rgba(59, 130, 246, 0.16);
+  border-color: #0f766e;
+  background: rgba(15, 118, 110, 0.16);
   transform: translateY(-1px);
 }
 
 [data-theme='light'] .st-presets button:hover:not(.active) {
-  background: #eff6ff;
-  border-color: #2563eb;
-  color: #1d4ed8;
+  background: #f0fdfa;
+  border-color: #0f766e;
+  color: #115e59;
 }
 
 .st-presets button.active,
 [data-theme='light'] .st-presets button.active {
-  background: linear-gradient(135deg, #2563eb, #1d4ed8);
-  border-color: #1d4ed8;
+  background: linear-gradient(135deg, #0f766e, #115e59);
+  border-color: #115e59;
   color: #ffffff;
   font-weight: 600;
-  box-shadow: 0 4px 12px rgba(37, 99, 235, 0.35);
+  box-shadow: 0 4px 12px rgba(15, 118, 110, 0.35);
 }
 
 .st-peek-btn {
@@ -628,8 +628,8 @@
   height: 40px;
   padding: 0 14px;
   border-radius: 10px;
-  border: 1.5px dashed rgba(59, 130, 246, 0.65);
-  background: rgba(37, 99, 235, 0.12);
+  border: 1.5px dashed rgba(15, 118, 110, 0.65);
+  background: rgba(15, 118, 110, 0.12);
   color: var(--text-primary, #f1f5f9);
   font-size: 0.86rem;
   font-weight: 500;
@@ -638,19 +638,19 @@
 }
 
 [data-theme='light'] .st-peek-btn {
-  background: #eff6ff;
-  border-color: #2563eb;
-  color: #1d4ed8;
+  background: #f0fdfa;
+  border-color: #0f766e;
+  color: #115e59;
 }
 
 .st-peek-btn:hover {
-  background: rgba(37, 99, 235, 0.24);
+  background: rgba(15, 118, 110, 0.24);
   border-style: solid;
   transform: translateY(-1px);
 }
 
 [data-theme='light'] .st-peek-btn:hover {
-  background: #dbeafe;
+  background: #ccfbf1;
 }
 
 /* Footer */

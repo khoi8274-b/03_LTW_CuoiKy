@@ -3,6 +3,16 @@ import { useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 import axiosClient from '../api/axiosClient';
 import useDebounce from '../hooks/useDebounce';
+import {
+  IconSearch,
+  IconArrowDown,
+  IconMapPin,
+  IconMaximize,
+  IconLayers,
+  IconUsers,
+  IconCheck,
+  IconPhone,
+} from '../components/common/Icons';
 import '../styles/GuestPortal.css';
 
 const getRoomTitle = (room) => room?.name || room?.roomNumber || 'Phòng trọ';
@@ -249,8 +259,11 @@ const GuestPortal = () => {
 
           <div className="gp-hero-actions">
             <button type="button" className="gp-cta-btn" onClick={handleRevealRooms}>
-              <span>🔍 Xem danh sách phòng trống</span>
-              <span className="gp-cta-arrow">↓</span>
+              <IconSearch size={18} />
+              <span>Xem danh sách phòng trống</span>
+              <span className="gp-cta-arrow">
+                <IconArrowDown size={17} />
+              </span>
             </button>
           </div>
         </section>
@@ -392,8 +405,11 @@ const GuestPortal = () => {
 
                       {room.houseId?.name && (
                         <p className="gp-meta">
-                          📍 <strong>{room.houseId.name}</strong>
-                          {room.houseId.address ? ` — ${room.houseId.address}` : ''}
+                          <IconMapPin size={15} className="gp-inline-icon" />
+                          <span>
+                            <strong>{room.houseId.name}</strong>
+                            {room.houseId.address ? ` — ${room.houseId.address}` : ''}
+                          </span>
                         </p>
                       )}
 
@@ -402,15 +418,26 @@ const GuestPortal = () => {
                       </p>
 
                       <div className="gp-specs">
-                        <span>📐 Diện tích: <strong>{room.area || 20} m²</strong></span>
-                        <span>🏢 Tầng {room.floor || 1}</span>
-                        <span>👥 Tối đa {room.maxOccupants || 2} người</span>
+                        <span className="gp-spec-item">
+                          <IconMaximize size={14} className="gp-inline-icon" />
+                          Diện tích: <strong>{room.area || 20} m²</strong>
+                        </span>
+                        <span className="gp-spec-item">
+                          <IconLayers size={14} className="gp-inline-icon" />
+                          Tầng {room.floor || 1}
+                        </span>
+                        <span className="gp-spec-item">
+                          <IconUsers size={14} className="gp-inline-icon" />
+                          Tối đa {room.maxOccupants || 2} người
+                        </span>
                       </div>
 
                       {room.amenities?.length > 0 && (
                         <div className="gp-amenities">
                           {room.amenities.map((am) => (
-                            <span key={am} className="gp-amenity-chip">✓ {am}</span>
+                            <span key={am} className="gp-amenity-chip">
+                              <IconCheck size={12} /> {am}
+                            </span>
                           ))}
                         </div>
                       )}
@@ -428,11 +455,17 @@ const GuestPortal = () => {
                         disabled={isSending || isSent}
                         onClick={() => handleTenantQuickContact(room)}
                       >
-                        {isSending
-                          ? 'Đang gửi thông tin...'
-                          : isSent
-                          ? '✓ Đã gửi liên hệ cho chủ trọ'
-                          : '📞 Liên hệ thuê phòng'}
+                        {isSending ? (
+                          'Đang gửi thông tin...'
+                        ) : isSent ? (
+                          <>
+                            <IconCheck size={16} /> Đã gửi liên hệ cho chủ trọ
+                          </>
+                        ) : (
+                          <>
+                            <IconPhone size={15} /> Liên hệ thuê phòng
+                          </>
+                        )}
                       </button>
                     ) : (
                       <button type="button" className="gp-btn" onClick={() => openModal(room)}>

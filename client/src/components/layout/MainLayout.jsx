@@ -4,6 +4,26 @@ import { useAuth } from '../../context/AuthContext';
 import { useTheme } from '../../context/ThemeContext';
 import { useSettings } from '../../context/SettingsContext';
 import SettingsModal from '../settings/SettingsModal';
+import LiveClock from '../common/LiveClock';
+import {
+  RentoLogoMark,
+  IconHome,
+  IconDashboard,
+  IconBuilding,
+  IconFileText,
+  IconReceipt,
+  IconWrench,
+  IconPhone,
+  IconUser,
+  IconKey,
+  IconLogin,
+  IconUserPlus,
+  IconSettings,
+  IconLogout,
+  IconChevronRight,
+  IconMenu,
+  IconX,
+} from '../common/Icons';
 import './MainLayout.css';
 
 const readStoredUser = () => {
@@ -62,26 +82,26 @@ const MainLayout = () => {
   const navItems =
     role === 'landlord'
       ? [
-          { to: '/landlord/dashboard', label: 'Thống kê', icon: '📊' },
-          { to: '/landlord/rooms', label: 'Dãy & Phòng', icon: '🏢' },
-          { to: '/landlord/contracts', label: 'Hợp đồng', icon: '📝' },
-          { to: '/landlord/invoices', label: 'Hóa đơn', icon: '🧾' },
-          { to: '/maintenances', label: 'Sửa chữa', icon: '🛠️' },
-          { to: '/landlord/contacts', label: 'Khách liên hệ', icon: '📞' },
-          { to: '/profile', label: 'Thông tin cá nhân', icon: '👤' },
+          { to: '/landlord/dashboard', label: 'Thống kê', Icon: IconDashboard },
+          { to: '/landlord/rooms', label: 'Dãy & Phòng', Icon: IconBuilding },
+          { to: '/landlord/contracts', label: 'Hợp đồng', Icon: IconFileText },
+          { to: '/landlord/invoices', label: 'Hóa đơn', Icon: IconReceipt },
+          { to: '/maintenances', label: 'Sửa chữa', Icon: IconWrench },
+          { to: '/landlord/contacts', label: 'Khách liên hệ', Icon: IconPhone },
+          { to: '/profile', label: 'Thông tin cá nhân', Icon: IconUser },
         ]
       : role === 'tenant'
       ? [
-          { to: '/tenant/my-room', label: 'Phòng của tôi', icon: '🔑' },
-          { to: '/tenant/rooms', label: 'Phòng trống', icon: '🏠' },
-          { to: '/tenant/invoices', label: 'Hóa đơn', icon: '🧾' },
-          { to: '/maintenances', label: 'Sửa chữa', icon: '🛠️' },
-          { to: '/profile', label: 'Thông tin cá nhân', icon: '👤' },
+          { to: '/tenant/my-room', label: 'Phòng của tôi', Icon: IconKey },
+          { to: '/tenant/rooms', label: 'Phòng trống', Icon: IconHome },
+          { to: '/tenant/invoices', label: 'Hóa đơn', Icon: IconReceipt },
+          { to: '/maintenances', label: 'Sửa chữa', Icon: IconWrench },
+          { to: '/profile', label: 'Thông tin cá nhân', Icon: IconUser },
         ]
       : [
-          { to: '/', label: 'Phòng trống', icon: '🏠', end: true },
-          { to: '/login', label: 'Đăng nhập', icon: '🔐' },
-          { to: '/register', label: 'Đăng ký', icon: '✨' },
+          { to: '/', label: 'Phòng trống', Icon: IconHome, end: true },
+          { to: '/login', label: 'Đăng nhập', Icon: IconLogin },
+          { to: '/register', label: 'Đăng ký', Icon: IconUserPlus },
         ];
 
   const roleBadgeText =
@@ -89,27 +109,31 @@ const MainLayout = () => {
 
   return (
     <div className="app-shell">
-      <button
-        type="button"
-        className="sidebar-mobile-toggle"
-        onClick={() => setMobileOpen((prev) => !prev)}
-        aria-label="Mở thanh điều hướng"
-      >
-        {mobileOpen ? '✕ Đóng menu' : '☰ Danh mục'}
-      </button>
-
       {mobileOpen && (
         <div className="sidebar-backdrop" onClick={() => setMobileOpen(false)} />
       )}
 
       <aside className={`app-sidebar ${mobileOpen ? 'open' : ''}`}>
+        <div className="sidebar-brand">
+          <div className="sidebar-brand-mark">
+            <RentoLogoMark size={20} />
+          </div>
+          <div className="sidebar-brand-text">
+            <span className="sidebar-brand-name">DentoDemo</span>
+            <span className="sidebar-brand-sub">Quản lý nhà trọ</span>
+          </div>
+        </div>
+
         <div className="sidebar-greeting-box">
           <div className="sidebar-avatar">
-            {role === 'guest' ? '👋' : (displayName[0] || 'U').toUpperCase()}
+            {role === 'guest' ? <IconUser size={18} /> : (displayName[0] || 'U').toUpperCase()}
           </div>
           <div className="sidebar-greeting-info">
-            <div className="sidebar-greeting-text">
-              {role === 'guest' ? 'Xin chào bạn' : `Xin chào, ${displayName}`}
+            <div
+              className="sidebar-greeting-text"
+              title={role === 'guest' ? 'Xin chào bạn' : `Xin chào, ${displayName}`}
+            >
+              {role === 'guest' ? 'Xin chào bạn' : displayName}
             </div>
             <span className={`sidebar-role-badge role-${role}`}>{roleBadgeText}</span>
           </div>
@@ -117,19 +141,23 @@ const MainLayout = () => {
 
         <nav className="sidebar-nav" aria-label="Menu chức năng">
           <div className="sidebar-section-label">CHỨC NĂNG HỆ THỐNG</div>
-          {navItems.map((item) => (
+          {navItems.map(({ to, label, Icon, end }) => (
             <NavLink
-              key={item.to}
-              to={item.to}
-              end={item.end}
+              key={to}
+              to={to}
+              end={end}
               onClick={() => setMobileOpen(false)}
               className={({ isActive }) =>
                 `sidebar-nav-btn ${isActive ? 'active' : ''}`
               }
             >
-              <span className="sidebar-nav-icon">{item.icon}</span>
-              <span className="sidebar-nav-label">{item.label}</span>
-              <span className="sidebar-nav-arrow">›</span>
+              <span className="sidebar-nav-icon">
+                <Icon size={18} />
+              </span>
+              <span className="sidebar-nav-label">{label}</span>
+              <span className="sidebar-nav-arrow">
+                <IconChevronRight size={15} />
+              </span>
             </NavLink>
           ))}
         </nav>
@@ -143,7 +171,7 @@ const MainLayout = () => {
               openSettings();
             }}
           >
-            <span>⚙️</span>
+            <IconSettings size={17} />
             <span>Cài đặt giao diện</span>
           </button>
 
@@ -153,7 +181,7 @@ const MainLayout = () => {
               className="sidebar-action-btn logout-btn"
               onClick={handleLogout}
             >
-              <span>🚪</span>
+              <IconLogout size={17} />
               <span>Đăng xuất</span>
             </button>
           )}
@@ -161,18 +189,29 @@ const MainLayout = () => {
       </aside>
 
       <div className="app-main-content">
-        <Outlet />
-        <footer
-          style={{
-            marginTop: '24px',
-            padding: '12px 4px',
-            borderTop: '1px solid var(--border-color)',
-            color: 'var(--text-secondary)',
-            fontSize: '0.82rem',
-            textAlign: 'center',
-          }}
-        >
-          © {new Date().getFullYear()} Hệ thống Quản lý Nhà trọ — Nhóm 3
+        <header className="app-topbar">
+          <div className="app-topbar-left">
+            <button
+              type="button"
+              className="sidebar-mobile-toggle"
+              onClick={() => setMobileOpen((prev) => !prev)}
+              aria-label="Mở thanh điều hướng"
+            >
+              {mobileOpen ? <IconX size={18} /> : <IconMenu size={18} />}
+              <span>{mobileOpen ? 'Đóng menu' : 'Danh mục'}</span>
+            </button>
+          </div>
+          <div className="app-topbar-right">
+            <LiveClock />
+          </div>
+        </header>
+
+        <div className="app-page-body">
+          <Outlet />
+        </div>
+
+        <footer className="app-footer">
+          © {new Date().getFullYear()} DentoDemo — Hệ thống Quản lý Nhà trọ Thông minh
         </footer>
       </div>
 

@@ -13,23 +13,44 @@ const fmtDate = (d) => {
 
 const getRoomLabel = (r) => r?.roomNumber || r?.name || 'Phòng';
 
-const emptyForm = {
-  roomId: '',
-  tenantId: '',
-  startDate: '',
-  endDate: '',
-  rent: '',
-  deposit: '',
+const toLocalDateInput = (date) => {
+  const y = date.getFullYear();
+  const m = String(date.getMonth() + 1).padStart(2, '0');
+  const d = String(date.getDate()).padStart(2, '0');
+  return `${y}-${m}-${d}`;
+};
+
+const addDaysToDateInput = (dateStr, days = 1) => {
+  if (!dateStr) return '';
+  const [y, m, d] = dateStr.split('-').map(Number);
+  if (!y || !m || !d) return '';
+  const dt = new Date(y, m - 1, d);
+  dt.setDate(dt.getDate() + days);
+  return toLocalDateInput(dt);
+};
+
+const createDefaultForm = () => {
+  const startDate = toLocalDateInput(new Date());
+  const endDate = addDaysToDateInput(startDate, 1);
+  return {
+    roomId: '',
+    tenantId: '',
+    startDate,
+    endDate,
+    rent: '',
+    deposit: '',
+  };
 };
 
 const secondaryBtnStyle = {
   padding: '6px 12px',
-  borderRadius: '6px',
-  border: '1px solid currentColor',
+  borderRadius: '8px',
+  border: '1px solid var(--border-color)',
   background: 'transparent',
-  color: 'inherit',
+  color: 'var(--text-primary)',
   cursor: 'pointer',
-  fontSize: '0.875rem',
+  fontSize: '0.84rem',
+  fontWeight: 600,
 };
 
 const actionGroupStyle = {
@@ -53,7 +74,7 @@ const ContractsPage = () => {
 
   const [contracts, setContracts] = useState([]);
   const [options, setOptions] = useState({ rooms: [], tenants: [] });
-  const [form, setForm] = useState(emptyForm);
+  const [form, setForm] = useState(createDefaultForm);
   const [error, setError] = useState('');
   const [success, setSuccess] = useState('');
   const [loading, setLoading] = useState(false);
@@ -118,6 +139,11 @@ const ContractsPage = () => {
         const room = options.rooms.find((r) => r._id === value);
         next.rent = room ? room.price : '';
       }
+      if (name === 'startDate' && value) {
+        if (!f.endDate || f.endDate <= value) {
+          next.endDate = addDaysToDateInput(value, 1);
+        }
+      }
       return next;
     });
   };
@@ -135,7 +161,7 @@ const ContractsPage = () => {
     setLoading(true);
     try {
       const res = await api.post('/contracts', form);
-      setForm(emptyForm);
+      setForm(createDefaultForm());
       setSuccess('Tạo hợp đồng thành công! Trạng thái phòng đã chuyển sang "Đang thuê".');
       await loadData();
 
