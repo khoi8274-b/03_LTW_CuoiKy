@@ -1,10 +1,31 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import { Outlet, NavLink, useNavigate } from 'react-router-dom';
 import { useAuth } from '../../context/AuthContext';
 import { useTheme } from '../../context/ThemeContext';
 import { useSettings } from '../../context/SettingsContext';
 import SettingsModal from '../settings/SettingsModal';
+import LiveClock from '../common/LiveClock';
+import {
+  RentoLogoMark,
+  IconHome,
+  IconDashboard,
+  IconBuilding,
+  IconFileText,
+  IconReceipt,
+  IconWrench,
+  IconPhone,
+  IconUser,
+  IconKey,
+  IconLogin,
+  IconUserPlus,
+  IconSettings,
+  IconLogout,
+  IconMenu,
+  IconX,
+} from '../common/Icons';
 import './MainLayout.css';
+
+const NAV_STORAGE_KEY = 'dentodemo_topbar_nav_open';
 
 const readStoredUser = () => {
   try {
@@ -17,20 +38,61 @@ const readStoredUser = () => {
   }
 };
 
+const readInitialNavOpen = () => {
+  try {
+    const saved = localStorage.getItem(NAV_STORAGE_KEY);
+    if (saved === 'true') return true;
+    if (saved === 'false') return false;
+  } catch {
+    // ignore storage errors
+  }
+  return typeof window !== 'undefined' ? window.innerWidth > 860 : true;
+};
+
+const ChevronVertical = ({ up = false }) => (
+  <svg
+    width="15"
+    height="15"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    strokeWidth="2.2"
+    strokeLinecap="round"
+    strokeLinejoin="round"
+    aria-hidden="true"
+    style={{
+      transform: up ? 'rotate(180deg)' : 'rotate(0deg)',
+      transition: 'transform 0.22s ease',
+    }}
+  >
+    <path d="m6 9 6 6 6-6" />
+  </svg>
+);
+
 const MainLayout = () => {
   const { user, logout } = useAuth();
   const themeCtx = useTheme?.() || {};
   const { openSettings } = useSettings();
   const navigate = useNavigate();
 
-  const [mobileOpen, setMobileOpen] = useState(false);
+  const [navOpen, setNavOpen] = useState(readInitialNavOpen);
   const [freshUser, setFreshUser] = useState(null);
+  const dragStartYRef = useRef(null);
+  const didDragRef = useRef(false);
 
   useEffect(() => {
     const onUpdated = () => setFreshUser(readStoredUser());
     window.addEventListener('auth-user-updated', onUpdated);
     return () => window.removeEventListener('auth-user-updated', onUpdated);
   }, []);
+
+  useEffect(() => {
+    try {
+      localStorage.setItem(NAV_STORAGE_KEY, String(navOpen));
+    } catch {
+      // ignore storage errors
+    }
+  }, [navOpen]);
 
   const currentUser = freshUser || user?.user || user || readStoredUser() || null;
   const role = currentUser?.role || 'guest';
@@ -55,33 +117,66 @@ const MainLayout = () => {
       localStorage.removeItem('token');
     }
     setFreshUser(null);
-    setMobileOpen(false);
+    if (window.innerWidth <= 860) setNavOpen(false);
     navigate('/');
+  };
+
+  const handleNavClick = () => {
+    if (window.innerWidth <= 860) {
+      setNavOpen(false);
+    }
+  };
+
+  const handleHandlePointerDown = (e) => {
+    dragStartYRef.current = e.clientY;
+    didDragRef.current = false;
+  };
+
+  const handleHandlePointerUp = (e) => {
+    if (dragStartYRef.current === null) return;
+    const deltaY = e.clientY - dragStartYRef.current;
+    dragStartYRef.current = null;
+
+    if (deltaY > 18) {
+      didDragRef.current = true;
+      setNavOpen(true);
+    } else if (deltaY < -18) {
+      didDragRef.current = true;
+      setNavOpen(false);
+    }
+  };
+
+  const handleHandleClick = () => {
+    if (didDragRef.current) {
+      didDragRef.current = false;
+      return;
+    }
+    setNavOpen((prev) => !prev);
   };
 
   const navItems =
     role === 'landlord'
       ? [
-          { to: '/landlord/dashboard', label: 'Thống kê', icon: '📊' },
-          { to: '/landlord/rooms', label: 'Dãy & Phòng', icon: '🏢' },
-          { to: '/landlord/contracts', label: 'Hợp đồng', icon: '📝' },
-          { to: '/landlord/invoices', label: 'Hóa đơn', icon: '🧾' },
-          { to: '/maintenances', label: 'Sửa chữa', icon: '🛠️' },
-          { to: '/landlord/contacts', label: 'Khách liên hệ', icon: '📞' },
-          { to: '/profile', label: 'Thông tin cá nhân', icon: '👤' },
+          { to: '/landlord/dashboard', label: 'Thống kê', Icon: IconDashboard },
+          { to: '/landlord/rooms', label: 'Dãy & Phòng', Icon: IconBuilding },
+          { to: '/landlord/contracts', label: 'Hợp đồng', Icon: IconFileText },
+          { to: '/landlord/invoices', label: 'Hóa đơn', Icon: IconReceipt },
+          { to: '/maintenances', label: 'Sửa chữa', Icon: IconWrench },
+          { to: '/landlord/contacts', label: 'Khách liên hệ', Icon: IconPhone },
+          { to: '/profile', label: 'Thông tin cá nhân', Icon: IconUser },
         ]
       : role === 'tenant'
       ? [
-          { to: '/tenant/my-room', label: 'Phòng của tôi', icon: '🔑' },
-          { to: '/tenant/rooms', label: 'Phòng trống', icon: '🏠' },
-          { to: '/tenant/invoices', label: 'Hóa đơn', icon: '🧾' },
-          { to: '/maintenances', label: 'Sửa chữa', icon: '🛠️' },
-          { to: '/profile', label: 'Thông tin cá nhân', icon: '👤' },
+          { to: '/tenant/my-room', label: 'Phòng của tôi', Icon: IconKey },
+          { to: '/tenant/rooms', label: 'Phòng trống', Icon: IconHome },
+          { to: '/tenant/invoices', label: 'Hóa đơn', Icon: IconReceipt },
+          { to: '/maintenances', label: 'Sửa chữa', Icon: IconWrench },
+          { to: '/profile', label: 'Thông tin cá nhân', Icon: IconUser },
         ]
       : [
-          { to: '/', label: 'Phòng trống', icon: '🏠', end: true },
-          { to: '/login', label: 'Đăng nhập', icon: '🔐' },
-          { to: '/register', label: 'Đăng ký', icon: '✨' },
+          { to: '/', label: 'Phòng trống', Icon: IconHome, end: true },
+          { to: '/login', label: 'Đăng nhập', Icon: IconLogin },
+          { to: '/register', label: 'Đăng ký', Icon: IconUserPlus },
         ];
 
   const roleBadgeText =
@@ -89,92 +184,151 @@ const MainLayout = () => {
 
   return (
     <div className="app-shell">
-      <button
-        type="button"
-        className="sidebar-mobile-toggle"
-        onClick={() => setMobileOpen((prev) => !prev)}
-        aria-label="Mở thanh điều hướng"
-      >
-        {mobileOpen ? '✕ Đóng menu' : '☰ Danh mục'}
-      </button>
+      <div className="app-top-dock">
+        <header className="app-topbar">
+          <div className="app-topbar-inner">
+            <div className="app-topbar-left">
+              <NavLink to="/" className="topbar-brand">
+                <span className="sidebar-brand-mark">
+                  <RentoLogoMark size={19} />
+                </span>
+                <span className="topbar-brand-text">
+                  <span className="sidebar-brand-name">DentoDemo</span>
+                  <span className="sidebar-brand-sub">Quản lý nhà trọ</span>
+                </span>
+              </NavLink>
 
-      {mobileOpen && (
-        <div className="sidebar-backdrop" onClick={() => setMobileOpen(false)} />
-      )}
-
-      <aside className={`app-sidebar ${mobileOpen ? 'open' : ''}`}>
-        <div className="sidebar-greeting-box">
-          <div className="sidebar-avatar">
-            {role === 'guest' ? '👋' : (displayName[0] || 'U').toUpperCase()}
-          </div>
-          <div className="sidebar-greeting-info">
-            <div className="sidebar-greeting-text">
-              {role === 'guest' ? 'Xin chào bạn' : `Xin chào, ${displayName}`}
+              <button
+                type="button"
+                className={`topbar-nav-toggle ${navOpen ? 'open' : ''}`}
+                onClick={() => setNavOpen((prev) => !prev)}
+                aria-expanded={navOpen}
+                aria-controls="main-collapsible-nav"
+              >
+                {navOpen ? <IconX size={16} /> : <IconMenu size={16} />}
+                <span>{navOpen ? 'Thu gọn menu' : 'Mở menu'}</span>
+                <ChevronVertical up={navOpen} />
+              </button>
             </div>
-            <span className={`sidebar-role-badge role-${role}`}>{roleBadgeText}</span>
+
+            <div className="app-topbar-right">
+              <LiveClock />
+
+              <div className="topbar-user-chip" title={role === 'guest' ? 'Khách tham quan' : displayName}>
+                <span className="topbar-user-avatar">
+                  {role === 'guest' ? <IconUser size={14} /> : (displayName[0] || 'U').toUpperCase()}
+                </span>
+                <span className="topbar-user-meta">
+                  <span className="topbar-user-name">
+                    {role === 'guest' ? 'Khách' : displayName}
+                  </span>
+                  <span className={`topbar-role-pill role-${role}`}>{roleBadgeText}</span>
+                </span>
+              </div>
+
+              <button
+                type="button"
+                className="topbar-icon-btn"
+                onClick={openSettings}
+                aria-label="Cài đặt giao diện"
+                title="Cài đặt giao diện"
+              >
+                <IconSettings size={17} />
+              </button>
+
+              {role !== 'guest' && (
+                <button
+                  type="button"
+                  className="topbar-icon-btn topbar-logout-btn"
+                  onClick={handleLogout}
+                  aria-label="Đăng xuất"
+                  title="Đăng xuất"
+                >
+                  <IconLogout size={17} />
+                </button>
+              )}
+            </div>
+          </div>
+        </header>
+
+        {/* Thanh tác vụ có thể kéo/bấm mở rộng & thu gọn */}
+        <div
+          id="main-collapsible-nav"
+          className={`topbar-drawer ${navOpen ? 'open' : ''}`}
+          aria-hidden={!navOpen}
+        >
+          <div className="topbar-drawer-inner">
+            <nav className="topbar-nav-list" aria-label="Menu chức năng">
+              {navItems.map(({ to, label, Icon, end }) => (
+                <NavLink
+                  key={to}
+                  to={to}
+                  end={end}
+                  tabIndex={navOpen ? 0 : -1}
+                  onClick={handleNavClick}
+                  className={({ isActive }) =>
+                    `topbar-nav-item ${isActive ? 'active' : ''}`
+                  }
+                >
+                  <Icon size={16} />
+                  <span>{label}</span>
+                </NavLink>
+              ))}
+            </nav>
+
+            <div className="topbar-drawer-actions">
+              <button
+                type="button"
+                className="topbar-drawer-btn"
+                tabIndex={navOpen ? 0 : -1}
+                onClick={openSettings}
+              >
+                <IconSettings size={15} />
+                <span>Giao diện</span>
+              </button>
+              {role !== 'guest' && (
+                <button
+                  type="button"
+                  className="topbar-drawer-btn danger"
+                  tabIndex={navOpen ? 0 : -1}
+                  onClick={handleLogout}
+                >
+                  <IconLogout size={15} />
+                  <span>Đăng xuất</span>
+                </button>
+              )}
+            </div>
           </div>
         </div>
 
-        <nav className="sidebar-nav" aria-label="Menu chức năng">
-          <div className="sidebar-section-label">CHỨC NĂNG HỆ THỐNG</div>
-          {navItems.map((item) => (
-            <NavLink
-              key={item.to}
-              to={item.to}
-              end={item.end}
-              onClick={() => setMobileOpen(false)}
-              className={({ isActive }) =>
-                `sidebar-nav-btn ${isActive ? 'active' : ''}`
-              }
-            >
-              <span className="sidebar-nav-icon">{item.icon}</span>
-              <span className="sidebar-nav-label">{item.label}</span>
-              <span className="sidebar-nav-arrow">›</span>
-            </NavLink>
-          ))}
-        </nav>
-
-        <div className="sidebar-footer">
+        {/* Nút tay cầm kéo / bấm ở mép dưới để mở ra & thu gọn */}
+        <div className="topbar-pull-wrap">
           <button
             type="button"
-            className="sidebar-action-btn settings-btn"
-            onClick={() => {
-              setMobileOpen(false);
-              openSettings();
-            }}
+            className="topbar-pull-handle"
+            onClick={handleHandleClick}
+            onPointerDown={handleHandlePointerDown}
+            onPointerUp={handleHandlePointerUp}
+            aria-expanded={navOpen}
+            aria-controls="main-collapsible-nav"
+            title={navOpen ? 'Bấm hoặc kéo lên để thu gọn menu' : 'Bấm hoặc kéo xuống để mở menu'}
           >
-            <span>⚙️</span>
-            <span>Cài đặt giao diện</span>
+            <span className="topbar-pull-grip" aria-hidden="true" />
+            <ChevronVertical up={navOpen} />
+            <span>{navOpen ? 'Thu gọn menu' : 'Mở menu'}</span>
           </button>
-
-          {role !== 'guest' && (
-            <button
-              type="button"
-              className="sidebar-action-btn logout-btn"
-              onClick={handleLogout}
-            >
-              <span>🚪</span>
-              <span>Đăng xuất</span>
-            </button>
-          )}
         </div>
-      </aside>
-
-      <div className="app-main-content">
-        <Outlet />
-        <footer
-          style={{
-            marginTop: '24px',
-            padding: '12px 4px',
-            borderTop: '1px solid var(--border-color)',
-            color: 'var(--text-secondary)',
-            fontSize: '0.82rem',
-            textAlign: 'center',
-          }}
-        >
-          © {new Date().getFullYear()} Hệ thống Quản lý Nhà trọ — Nhóm 3
-        </footer>
       </div>
+
+      <main className="app-main-content">
+        <div className="app-page-body">
+          <Outlet />
+        </div>
+
+        <footer className="app-footer">
+          © {new Date().getFullYear()} DentoDemo — Hệ thống Quản lý Nhà trọ Thông minh
+        </footer>
+      </main>
 
       <SettingsModal />
     </div>

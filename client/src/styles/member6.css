@@ -1,45 +1,56 @@
 :root {
-  --m6-bg: #f8fafc;
+  --m6-bg: #f5f8f7;
   --m6-surface: #ffffff;
-  --m6-text: #0f172a;
-  --m6-muted: #64748b;
-  --m6-border: #e2e8f0;
-  --m6-primary: #2563eb;
-  --m6-primary-hover: #1d4ed8;
-  --m6-success: #16a34a;
+  --m6-text: #1d302d;
+  --m6-muted: #52635f;
+  --m6-border: #e3eae7;
+  --m6-primary: #0f766e;
+  --m6-primary-hover: #115e59;
+  --m6-primary-soft: #f0fdfa;
+  --m6-cta: #f97316;
+  --m6-cta-hover: #ea580c;
+  --m6-cta-text: #431407;
+  --m6-success: #0d9488;
   --m6-warning: #d97706;
   --m6-danger: #dc2626;
-  --m6-info: #0284c7;
+  --m6-info: #0f766e;
 }
 
 [data-theme='dark'],
 .dark {
-  --m6-bg: #0f172a;
-  --m6-surface: #1e293b;
-  --m6-text: #f1f5f9;
-  --m6-muted: #94a3b8;
-  --m6-border: #334155;
+  --m6-bg: #101415;
+  --m6-surface: #11201e;
+  --m6-text: #f0fdfa;
+  --m6-muted: #9cb0ac;
+  --m6-border: #1f3330;
+  --m6-primary: #2dd4bf;
+  --m6-primary-hover: #14b8a6;
+  --m6-primary-soft: rgba(45, 212, 191, 0.14);
 }
 
 .m6-container {
   max-width: 1200px;
   margin: 0 auto;
-  padding: 24px 16px;
+  padding: 20px 12px 32px;
   color: var(--m6-text);
 }
 
 .m6-page-header {
-  margin-bottom: 24px;
+  margin-bottom: 22px;
 }
 
 .m6-page-header h1 {
-  font-size: 1.75rem;
+  font-family: 'Lora', Georgia, serif;
+  font-size: 1.8rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
   margin: 0 0 6px;
 }
 
 .m6-page-header p {
   margin: 0;
   color: var(--m6-muted);
+  font-size: 0.94rem;
 }
 
 .m6-dashboard-header {
@@ -53,38 +64,46 @@
 .m6-year-picker {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 10px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--m6-muted);
 }
 
 .m6-card {
   background: var(--m6-surface);
   border: 1px solid var(--m6-border);
-  border-radius: 12px;
+  border-radius: 14px;
   padding: 20px;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
+  box-shadow: 0 4px 16px -8px rgba(15, 118, 110, 0.08);
   margin-bottom: 20px;
 }
 
 .m6-section-title {
-  font-size: 1.15rem;
-  margin: 0 0 16px;
+  font-family: 'Lora', Georgia, serif;
+  font-size: 1.16rem;
+  font-weight: 600;
+  margin: 0 0 14px;
+  color: var(--m6-text);
 }
 
 .m6-alert {
   padding: 12px 16px;
-  border-radius: 8px;
+  border-radius: 10px;
   margin-bottom: 16px;
   font-weight: 500;
 }
 
 .m6-alert-success {
-  background: #dcfce7;
-  color: #166534;
+  background: #ccfbf1;
+  color: #134e4a;
+  border: 1px solid rgba(15, 118, 110, 0.25);
 }
 
 .m6-alert-error {
   background: #fee2e2;
   color: #991b1b;
+  border: 1px solid rgba(220, 38, 38, 0.25);
 }
 
 .m6-form-group {
@@ -107,13 +126,22 @@
 .m6-container input[type='text'],
 .m6-container textarea,
 .m6-container select {
-  padding: 10px 12px;
+  padding: 9px 12px;
   border: 1px solid var(--m6-border);
-  border-radius: 8px;
+  border-radius: 10px;
   background: var(--m6-surface);
   color: var(--m6-text);
-  font-size: 0.95rem;
+  font-size: 0.92rem;
   font-family: inherit;
+  outline: none;
+  transition: border-color 0.18s ease, box-shadow 0.18s ease;
+}
+
+.m6-container input[type='text']:focus,
+.m6-container textarea:focus,
+.m6-container select:focus {
+  border-color: var(--m6-primary);
+  box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.14);
 }
 
 .m6-error-text {
@@ -133,18 +161,18 @@
 .m6-preview-img {
   max-width: 100%;
   max-height: 220px;
-  border-radius: 8px;
+  border-radius: 10px;
   border: 1px solid var(--m6-border);
   object-fit: cover;
 }
 
 .m6-btn {
   padding: 10px 18px;
-  border-radius: 8px;
+  border-radius: 10px;
   border: none;
   font-weight: 600;
   cursor: pointer;
-  transition: opacity 0.2s, background-color 0.2s;
+  transition: transform 0.15s ease, opacity 0.2s ease, background-color 0.2s ease;
 }
 
 .m6-btn:disabled {
@@ -153,12 +181,14 @@
 }
 
 .m6-btn-primary {
-  background: var(--m6-primary);
-  color: #ffffff;
+  background: var(--m6-cta);
+  color: var(--m6-cta-text);
 }
 
 .m6-btn-primary:hover:not(:disabled) {
-  background: var(--m6-primary-hover);
+  background: var(--m6-cta-hover);
+  color: #ffffff;
+  transform: translateY(-1px);
 }
 
 .m6-btn-outline {
@@ -194,7 +224,7 @@
 
 .m6-maint-grid {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 16px;
 }
 
@@ -231,7 +261,7 @@
   width: 100%;
   max-height: 220px;
   object-fit: cover;
-  border-radius: 8px;
+  border-radius: 10px;
   border: 1px solid var(--m6-border);
   margin-bottom: 12px;
 }
@@ -240,19 +270,19 @@
   display: inline-block;
   padding: 4px 10px;
   border-radius: 999px;
-  font-size: 0.8rem;
+  font-size: 0.78rem;
   font-weight: 600;
   white-space: nowrap;
 }
 
 .m6-badge-new {
-  background: #dbeafe;
-  color: #1e40af;
+  background: #ccfbf1;
+  color: #0f766e;
 }
 
 .m6-badge-progress {
-  background: #fef3c7;
-  color: #92400e;
+  background: #fff1e3;
+  color: #c2410c;
 }
 
 .m6-badge-done {
@@ -335,40 +365,63 @@
   margin-top: 24px;
 }
 
+/* KPI Stat Cards — balanced vertical alignment */
 .m6-stats-grid {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 16px;
   margin-bottom: 20px;
 }
 
 .m6-stat-card {
   margin-bottom: 0;
-  border-left: 4px solid var(--m6-primary);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 128px;
+  border-left: 3px solid var(--m6-primary);
+  transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
 }
 
-.m6-stat-info { border-left-color: var(--m6-info); }
-.m6-stat-success { border-left-color: var(--m6-success); }
-.m6-stat-danger { border-left-color: var(--m6-danger); }
-.m6-stat-warning { border-left-color: var(--m6-warning); }
+.m6-stat-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 26px -14px rgba(15, 118, 110, 0.25);
+}
+
+.m6-stat-info { border-left-color: #0f766e; }
+.m6-stat-success { border-left-color: #10b981; }
+.m6-stat-danger { border-left-color: #dc2626; }
+.m6-stat-warning { border-left-color: #f97316; }
 
 .m6-stat-title {
   margin: 0;
-  font-size: 0.9rem;
+  font-size: 0.84rem;
+  line-height: 1.35;
+  min-height: 2.27rem;
   color: var(--m6-muted);
   font-weight: 600;
 }
 
 .m6-stat-value {
-  margin: 8px 0 6px;
-  font-size: 1.45rem;
-  font-weight: 700;
+  font-family: 'Lora', Georgia, serif;
+  margin: 6px 0 8px;
+  font-size: 1.52rem;
+  font-weight: 600;
+  color: var(--m6-text);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.02em;
 }
 
 .m6-stat-sub {
   margin: 0;
-  font-size: 0.82rem;
+  font-size: 0.8rem;
   color: var(--m6-muted);
+  line-height: 1.4;
+}
+
+/* Line Chart Card */
+.m6-line-chart-card {
+  padding: 22px 22px 18px;
 }
 
 .m6-chart-header {
@@ -376,124 +429,214 @@
   justify-content: space-between;
   align-items: center;
   flex-wrap: wrap;
-  gap: 8px;
+  gap: 12px;
   margin-bottom: 16px;
+}
+
+.m6-chart-title-group {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.m6-chart-icon-tile {
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  background: var(--m6-primary-soft);
+  color: var(--m6-primary);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
 }
 
 .m6-chart-header .m6-section-title {
   margin: 0;
 }
 
-.m6-chart-unit {
-  font-size: 0.85rem;
+.m6-chart-subtitle {
+  margin: 2px 0 0;
+  font-size: 0.8rem;
   color: var(--m6-muted);
 }
 
-.m6-chart-body {
-  display: grid;
-  grid-template-columns: auto 1fr;
-  gap: 8px 12px;
-  padding-top: 24px;
-}
-
-.m6-y-axis {
-  height: 220px;
+.m6-chart-summary-pills {
   display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  text-align: right;
-  font-size: 0.75rem;
-  color: var(--m6-muted);
-  user-select: none;
-}
-
-.m6-y-axis span {
-  line-height: 0;
-  font-variant-numeric: tabular-nums;
-}
-
-.m6-chart-plot {
-  position: relative;
-  height: 220px;
-}
-
-.m6-grid-lines {
-  position: absolute;
-  inset: 0;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  pointer-events: none;
-}
-
-.m6-grid-line {
-  width: 100%;
-  border-top: 1px dashed rgba(148, 163, 184, 0.22);
-}
-
-.m6-grid-base {
-  border-top-style: solid;
-  border-top-color: rgba(148, 163, 184, 0.4);
-}
-
-.m6-bars-area {
-  position: relative;
-  z-index: 1;
-  display: grid;
-  grid-template-columns: repeat(12, 1fr);
+  flex-wrap: wrap;
   gap: 8px;
-  height: 100%;
-  align-items: end;
 }
 
-.m6-bar-col {
-  height: 100%;
-  display: flex;
-  align-items: flex-end;
-  justify-content: center;
-}
-
-.m6-bar-track {
-  width: 100%;
-  max-width: 38px;
-  height: 100%;
-  background: rgba(148, 163, 184, 0.08);
-  border-radius: 6px 6px 0 0;
-  display: flex;
-  align-items: flex-end;
-}
-
-.m6-bar-fill {
-  width: 100%;
-  background: linear-gradient(180deg, #3b82f6, #1d4ed8);
-  border-radius: 6px 6px 0 0;
-  position: relative;
-  transition: height 0.35s ease;
-}
-
-.m6-bar-tooltip {
-  position: absolute;
-  top: -22px;
-  left: 50%;
-  transform: translateX(-50%);
-  font-size: 0.72rem;
-  font-weight: 600;
-  color: var(--m6-text);
+.m6-chart-pill {
+  padding: 5px 11px;
+  border-radius: 999px;
+  background: var(--m6-primary-soft);
+  border: 1px solid var(--m6-border);
+  font-size: 0.78rem;
+  color: var(--m6-muted);
   white-space: nowrap;
+}
+
+.m6-chart-pill strong {
+  color: var(--m6-primary);
   font-variant-numeric: tabular-nums;
 }
 
-.m6-x-labels {
-  display: grid;
-  grid-template-columns: repeat(12, 1fr);
-  gap: 8px;
-  text-align: center;
+.m6-svg-chart-wrap {
+  position: relative;
+  width: 100%;
 }
 
-.m6-bar-label {
-  font-size: 0.82rem;
+.m6-svg-chart {
+  width: 100%;
+  height: auto;
+  display: block;
+  overflow: visible;
+}
+
+.m6-svg-grid-line {
+  stroke: var(--m6-border);
+  stroke-width: 1;
+  stroke-dasharray: 4 4;
+}
+
+.m6-svg-axis-line {
+  stroke: var(--m6-muted);
+  stroke-opacity: 0.45;
+  stroke-width: 1.2;
+}
+
+.m6-svg-hover-line {
+  stroke: var(--m6-primary);
+  stroke-opacity: 0.35;
+  stroke-width: 1.5;
+  stroke-dasharray: 4 4;
+}
+
+.m6-svg-y-label {
+  fill: var(--m6-muted);
+  font-size: 11px;
+  font-family: 'Be Vietnam Pro', sans-serif;
+  font-variant-numeric: tabular-nums;
+}
+
+.m6-svg-x-label {
+  fill: var(--m6-muted);
+  font-size: 11.5px;
+  font-weight: 600;
+  font-family: 'Be Vietnam Pro', sans-serif;
+  transition: fill 0.15s ease;
+}
+
+.m6-svg-x-label.hovered {
+  fill: var(--m6-primary);
+}
+
+.m6-svg-value-label {
+  fill: var(--m6-text);
+  font-size: 10.5px;
+  font-weight: 600;
+  font-family: 'Be Vietnam Pro', sans-serif;
+  font-variant-numeric: tabular-nums;
+}
+
+.m6-svg-dot {
+  fill: var(--m6-surface);
+  stroke: var(--m6-muted);
+  stroke-width: 2;
+  transition: r 0.15s ease, fill 0.15s ease, stroke 0.15s ease;
+  cursor: pointer;
+}
+
+.m6-svg-dot.has-val {
+  stroke: var(--m6-primary);
+  stroke-width: 2.5;
+}
+
+.m6-svg-dot.hovered {
+  fill: var(--m6-cta);
+  stroke: #ffffff;
+  stroke-width: 2.5;
+}
+
+.m6-svg-tooltip {
+  position: absolute;
+  transform: translate(-50%, -100%);
+  pointer-events: none;
+  background: var(--m6-surface);
+  border: 1px solid var(--m6-border);
+  border-radius: 10px;
+  padding: 8px 12px;
+  box-shadow: 0 12px 28px -8px rgba(15, 118, 110, 0.28);
+  white-space: nowrap;
+  z-index: 10;
+}
+
+.m6-svg-tooltip-title {
+  font-size: 0.74rem;
   font-weight: 600;
   color: var(--m6-muted);
+}
+
+.m6-svg-tooltip-val {
+  font-family: 'Lora', Georgia, serif;
+  font-size: 0.96rem;
+  font-weight: 700;
+  color: var(--m6-primary);
+  margin: 2px 0;
+  font-variant-numeric: tabular-nums;
+}
+
+.m6-svg-tooltip-sub {
+  font-size: 0.72rem;
+  color: var(--m6-muted);
+}
+
+.m6-period-strip {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 6px;
+  margin-top: 14px;
+  padding-top: 14px;
+  border-top: 1px solid var(--m6-border);
+}
+
+.m6-period-chip {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  padding: 6px 4px;
+  border-radius: 8px;
+  border: 1px solid transparent;
+  background: var(--m6-primary-soft);
+  color: var(--m6-muted);
+  cursor: pointer;
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.m6-period-chip.has-val .m6-period-val {
+  color: var(--m6-text);
+  font-weight: 700;
+}
+
+.m6-period-chip.active {
+  border-color: var(--m6-primary);
+  background: #ccfbf1;
+}
+
+[data-theme='dark'] .m6-period-chip.active {
+  background: rgba(45, 212, 191, 0.22);
+}
+
+.m6-period-month {
+  font-size: 0.7rem;
+  font-weight: 600;
+}
+
+.m6-period-val {
+  font-size: 0.7rem;
+  font-variant-numeric: tabular-nums;
 }
 
 .m6-debt-search-bar {
@@ -504,6 +647,11 @@
   flex-wrap: wrap;
 }
 
+.m6-debt-search-bar label {
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
 .m6-debt-search-bar input {
   flex: 1;
   min-width: 240px;
@@ -512,20 +660,6 @@
 .m6-table-responsive {
   overflow-x: auto;
   scrollbar-width: thin;
-  scrollbar-color: rgba(148, 163, 184, 0.35) transparent;
-}
-
-.m6-table-responsive::-webkit-scrollbar {
-  height: 8px;
-}
-
-.m6-table-responsive::-webkit-scrollbar-track {
-  background: transparent;
-}
-
-.m6-table-responsive::-webkit-scrollbar-thumb {
-  background: rgba(148, 163, 184, 0.35);
-  border-radius: 999px;
 }
 
 .m6-table {
@@ -536,15 +670,16 @@
 
 .m6-table th,
 .m6-table td {
-  padding: 10px 8px;
+  padding: 11px 10px;
   text-align: left;
   font-size: 0.88rem;
   border-bottom: 1px solid var(--m6-border);
 }
 
 .m6-table th {
-  font-size: 0.78rem;
+  font-size: 0.76rem;
   text-transform: uppercase;
+  letter-spacing: 0.04em;
   color: var(--m6-muted);
   white-space: nowrap;
 }
@@ -552,6 +687,7 @@
 .m6-debt-amount {
   font-weight: 700;
   color: var(--m6-danger);
+  font-variant-numeric: tabular-nums;
 }
 
 .m6-text-muted {
@@ -564,9 +700,15 @@
   color: var(--m6-muted);
 }
 
+@media (max-width: 1100px) {
+  .m6-period-strip {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+}
+
 @media (max-width: 992px) {
   .m6-stats-grid {
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
   .m6-tenant-layout,
   .m6-maint-grid {
@@ -578,21 +720,7 @@
   .m6-stats-grid {
     grid-template-columns: 1fr;
   }
-  .m6-chart-body {
-    gap: 6px 8px;
-  }
-  .m6-y-axis,
-  .m6-chart-plot {
-    height: 180px;
-  }
-  .m6-bars-area,
-  .m6-x-labels {
-    gap: 4px;
-  }
-  .m6-bar-label {
-    font-size: 0.72rem;
-  }
-  .m6-bar-tooltip {
-    display: none;
+  .m6-period-strip {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
   }
 }

@@ -106,10 +106,60 @@ export const endContract = async (req, res, next) => {
   }
 };
 
+// Tự động kết thúc các hợp đồng đã quá hạn (theo ngày thực tế múi giờ Việt Nam)
+// Giữ nguyên hoàn toàn schema/tên trường: status -> 'Đã kết thúc', endedAt -> now
+const getTodayStartUTCForVN = (now = new Date()) => {
+  const vnDateStr = new Intl.DateTimeFormat('en-CA', {
+    timeZone: 'Asia/Ho_Chi_Minh',
+    year: 'numeric',
+    month: '2-digit',
+    day: '2-digit',
+  }).format(now);
+  return new Date(`${vnDateStr}T00:00:00.000Z`);
+};
+
+const expireOverdueContracts = async (scopeFilter = {}) => {
+  const now = new Date();
+  const todayMidnightUTC = getTodayStartUTCForVN(now);
+
+  const overdue = await Contract.find({
+    ...scopeFilter,
+    status: 'Hiệu lực',
+    endDate: { $lt: todayMidnightUTC },
+  }).select('_id room');
+
+  if (overdue.length === 0) return 0;
+
+  const overdueIds = overdue.map((c) => c._id);
+  const affectedRoomIds = [...new Set(overdue.map((c) => String(c.room)).filter(Boolean))];
+
+  await Contract.updateMany(
+    { _id: { $in: overdueIds }, status: 'Hiệu lực' },
+    { $set: { status: 'Đã kết thúc', endedAt: now } }
+  );
+
+  // Chỉ trả phòng về "Trống" nếu phòng đang "Đang thuê" và không còn hợp đồng "Hiệu lực" nào khác
+  await Promise.all(
+    affectedRoomIds.map(async (roomId) => {
+      const stillActive = await Contract.exists({ room: roomId, status: 'Hiệu lực' });
+      if (!stillActive) {
+        await Room.findOneAndUpdate(
+          { _id: roomId, status: 'Đang thuê' },
+          { status: 'Trống' }
+        );
+      }
+    })
+  );
+
+  return overdueIds.length;
+};
+
 // GET /api/contracts  (Chủ trọ: danh sách hợp đồng của mình)
 export const getLandlordContracts = async (req, res, next) => {
   try {
     const landlordId = req.user._id || req.user.id;
+    await expireOverdueContracts({ landlord: landlordId });
+
     const contracts = await Contract.find({ landlord: landlordId })
       .populate('room', 'name roomNumber price area status')
       .populate('tenant', 'name email phone')
@@ -124,6 +174,8 @@ export const getLandlordContracts = async (req, res, next) => {
 export const getOptions = async (req, res, next) => {
   try {
     const landlordId = req.user._id || req.user.id;
+    await expireOverdueContracts({ landlord: landlordId });
+
     const houses = await BoardingHouse.find({ ownerId: landlordId }).select('_id');
     const houseIds = houses.map((h) => h._id);
 
@@ -177,6 +229,8 @@ export const getMyContracts = async (req, res, next) => {
     }
     const query =
       tenantConditions.length === 1 ? tenantConditions[0] : { $or: tenantConditions };
+
+    await expireOverdueContracts(query);
 
     const contracts = await Contract.find(query)
       .populate(roomPopulate)

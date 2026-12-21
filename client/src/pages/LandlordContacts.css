@@ -52,15 +52,15 @@
 }
 
 .lc-table tbody tr:hover td {
-  background: rgba(37, 99, 235, 0.06) !important;
+  background: rgba(15, 118, 110, 0.06) !important;
 }
 
 .lc-room-badge {
   display: inline-block;
   padding: 4px 10px;
   border-radius: 8px;
-  background: rgba(37, 99, 235, 0.14);
-  color: #3b82f6;
+  background: rgba(15, 118, 110, 0.14);
+  color: #0f766e;
   font-weight: 700;
   font-size: 0.85rem;
 }

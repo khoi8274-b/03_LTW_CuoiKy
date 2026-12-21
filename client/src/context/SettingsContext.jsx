@@ -22,7 +22,7 @@ const DEFAULT_SETTINGS = {
   eyeProtectEnabled: false,
   eyeProtectLevel: 35, // 0 -> 100 (%)
   fontSize: 16, // 13 -> 20 (px)
-  fontFamily: 'system',
+  fontFamily: 'be-vietnam',
   wallpaperType: 'none', // none | url | file
   wallpaperUrl: '',
   wallpaperOverlay: 20, // Giảm mặc định để thấy rõ ảnh nền hơn

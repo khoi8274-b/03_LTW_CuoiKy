@@ -18,15 +18,15 @@
 
 .pf-hero:hover {
   transform: translateY(-2px);
-  border-color: #3b82f6;
-  box-shadow: 0 12px 26px rgba(37, 99, 235, 0.14);
+  border-color: #0f766e;
+  box-shadow: 0 12px 26px rgba(15, 118, 110, 0.14);
 }
 
 .pf-avatar {
   width: 68px;
   height: 68px;
   border-radius: 18px;
-  background: linear-gradient(135deg, #1e3a8a, #2563eb);
+  background: linear-gradient(135deg, #134e4a, #0f766e);
   color: #fff;
   font-size: 1.8rem;
   font-weight: 800;
@@ -54,7 +54,7 @@
   font-size: 0.8rem;
   font-weight: 700;
 }
-.pf-role.landlord { background: rgba(37, 99, 235, 0.16); color: #3b82f6; }
+.pf-role.landlord { background: rgba(15, 118, 110, 0.16); color: #0f766e; }
 .pf-role.tenant { background: rgba(22, 163, 74, 0.16); color: #22c55e; }
 
 .pf-grid {
@@ -177,7 +177,7 @@
   padding: 10px 16px;
   border-radius: 10px;
   border: none;
-  background: #2563eb;
+  background: #0f766e;
   color: #fff;
   font-weight: 700;
   cursor: pointer;
@@ -186,7 +186,7 @@
 
 .pf-btn-primary:hover {
   transform: translateY(-2px);
-  box-shadow: 0 6px 14px rgba(37, 99, 235, 0.28);
+  box-shadow: 0 6px 14px rgba(15, 118, 110, 0.28);
 }
 
 .pf-alert {
