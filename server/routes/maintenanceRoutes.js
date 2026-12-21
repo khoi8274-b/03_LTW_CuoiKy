@@ -10,7 +10,6 @@ import { uploadMaintenanceImage } from '../middlewares/uploadMiddleware.js';
 
 const router = express.Router();
 
-// Luồng Người thuê
 router.post(
   '/',
   protect,
@@ -20,7 +19,6 @@ router.post(
 );
 router.get('/my-requests', protect, authorizeRoles('tenant'), getMyMaintenanceRequests);
 
-// Luồng Chủ trọ
 router.get('/', protect, authorizeRoles('landlord'), getLandlordMaintenanceRequests);
 router.patch('/:id/status', protect, authorizeRoles('landlord'), updateMaintenanceStatus);
 

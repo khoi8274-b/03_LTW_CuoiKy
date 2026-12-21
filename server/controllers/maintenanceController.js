@@ -16,7 +16,6 @@ const getRoomPopulate = () =>
       }
     : { path: 'roomId', select: 'roomNumber name' };
 
-// Tương thích cả trạng thái tiếng Việt của TV4 ('Hiệu lực') lẫn các kiểu cũ
 const ACTIVE_CONTRACT_FILTER = {
   $or: [
     { status: 'Hiệu lực' },
@@ -25,7 +24,6 @@ const ACTIVE_CONTRACT_FILTER = {
   ],
 };
 
-// Chuẩn hóa roomNumber và fullName để UI của TV6 luôn hiển thị đầy đủ
 const normalizeRequest = (doc) => {
   const obj = doc.toObject ? doc.toObject() : { ...doc };
   if (obj.roomId && typeof obj.roomId === 'object') {
@@ -37,7 +35,6 @@ const normalizeRequest = (doc) => {
   return obj;
 };
 
-// [POST] /api/maintenances - Người thuê gửi yêu cầu sửa chữa kèm ảnh
 export const createMaintenanceRequest = async (req, res, next) => {
   try {
     const userId = req.user._id || req.user.id;
@@ -91,7 +88,6 @@ export const createMaintenanceRequest = async (req, res, next) => {
   }
 };
 
-// [GET] /api/maintenances/my-requests - Người thuê xem danh sách yêu cầu của mình
 export const getMyMaintenanceRequests = async (req, res, next) => {
   try {
     const userId = req.user._id || req.user.id;
@@ -116,7 +112,6 @@ export const getMyMaintenanceRequests = async (req, res, next) => {
   }
 };
 
-// [GET] /api/maintenances - Chủ trọ xem tất cả yêu cầu thuộc các dãy trọ của mình
 export const getLandlordMaintenanceRequests = async (req, res, next) => {
   try {
     const ownerId = req.user._id || req.user.id;
@@ -172,7 +167,6 @@ export const getLandlordMaintenanceRequests = async (req, res, next) => {
   }
 };
 
-// [PATCH] /api/maintenances/:id/status - Chủ trọ cập nhật trạng thái (Mới -> Đang xử lý -> Xong)
 export const updateMaintenanceStatus = async (req, res, next) => {
   try {
     const ownerId = req.user._id || req.user.id;

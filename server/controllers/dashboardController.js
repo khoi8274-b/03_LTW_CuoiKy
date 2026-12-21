@@ -7,7 +7,6 @@ import MaintenanceRequest from '../models/MaintenanceRequest.js';
 
 const getHouseModel = () => mongoose.models.BoardingHouse || mongoose.models.House || null;
 
-// [GET] /api/dashboard?year=2026 - Thống kê Dashboard cho Chủ trọ bằng Aggregation Pipeline
 export const getLandlordDashboard = async (req, res, next) => {
   try {
     const rawOwnerId = req.user?._id || req.user?.id;
@@ -36,7 +35,6 @@ export const getLandlordDashboard = async (req, res, next) => {
       }
     }
 
-    // 1. Thống kê số lượng phòng theo trạng thái
     const roomStatsAgg = await Room.aggregate([
       { $match: { _id: { $in: roomIds } } },
       {
@@ -60,7 +58,6 @@ export const getLandlordDashboard = async (req, res, next) => {
       if (_id === 'Đang sửa' || _id === 'maintenance') roomSummary.maintenanceRooms += count;
     });
 
-    // 2. Doanh thu theo từng tháng trong năm (giữ revenue chỉ tính hóa đơn đã thu tiền)
     const monthlyRevenueAgg = await Invoice.aggregate([
       {
         $match: {
@@ -113,7 +110,6 @@ export const getLandlordDashboard = async (req, res, next) => {
       };
     });
 
-    // 3. Danh sách phòng đang nợ tiền (isPaid: false)
     const unpaidPipeline = [
       {
         $match: {
@@ -156,7 +152,6 @@ export const getLandlordDashboard = async (req, res, next) => {
         },
       },
       { $unwind: { path: '$contract', preserveNullAndEmptyArrays: true } },
-      // Bắt cả 2 tên trường contract.tenantId và contract.tenant, ép kiểu an toàn sang ObjectId
       {
         $addFields: {
           candidateTenantIds: {
@@ -198,7 +193,6 @@ export const getLandlordDashboard = async (req, res, next) => {
           tenant: { $arrayElemAt: ['$tenantDocs', 0] },
         },
       },
-      // Lọc bỏ chuỗi rỗng/khoảng trắng để không che mất trường có dữ liệu thật
       {
         $addFields: {
           resolvedTenantName: {
@@ -309,7 +303,6 @@ export const getLandlordDashboard = async (req, res, next) => {
 
     const unpaidRoomsAgg = await Invoice.aggregate(unpaidPipeline);
 
-    // 4. Đếm sự cố sửa chữa theo trạng thái
     const maintenanceStatsAgg = await MaintenanceRequest.aggregate([
       { $match: { roomId: { $in: roomIds } } },
       {

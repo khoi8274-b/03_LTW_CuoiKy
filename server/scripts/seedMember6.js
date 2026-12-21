@@ -8,11 +8,6 @@ import Contract from '../models/Contract.js';
 import Invoice from '../models/Invoice.js';
 import MaintenanceRequest from '../models/MaintenanceRequest.js';
 
-/**
- * Script tạo dữ liệu mẫu để test Dashboard & Yêu cầu sửa chữa.
- * Lưu ý: chỉ chạy khi có cờ --force để tránh vô tình xóa dữ liệu chung của nhóm:
- *   cd server && node scripts/seedMember6.js --force
- */
 const MONGO_URI = process.env.MONGO_URI || 'mongodb://127.0.0.1:27017/quan_ly_nha_tro';
 
 const runSeed = async () => {
@@ -29,7 +24,6 @@ const runSeed = async () => {
     const passwordHash = await bcrypt.hash('123456', 10);
     const currentYear = new Date().getFullYear();
 
-    // Xóa dữ liệu demo cũ theo đúng email mẫu (không xóa toàn bộ users của nhóm)
     await Promise.all([
       MaintenanceRequest.deleteMany({}),
       Invoice.deleteMany({}),
@@ -41,7 +35,6 @@ const runSeed = async () => {
       }),
     ]);
 
-    // 1. Tạo Users đúng schema hiện tại (dùng trường `name`)
     const [landlord, tenant1, tenant2] = await User.insertMany([
       {
         name: 'Nguyễn Văn Chủ Trọ',
@@ -66,7 +59,6 @@ const runSeed = async () => {
       },
     ]);
 
-    // 2. Tạo Dãy trọ
     const house = await BoardingHouse.create({
       name: 'Nhà trọ Ánh Dương - Cơ sở 1',
       address: 'Số 12 ngõ 68 Cầu Giấy, Hà Nội',
@@ -76,7 +68,6 @@ const runSeed = async () => {
       serviceFee: 150000,
     });
 
-    // 3. Tạo 4 Phòng trọ đủ 3 trạng thái
     const [room101, room102] = await Room.insertMany([
       {
         houseId: house._id,
@@ -116,7 +107,6 @@ const runSeed = async () => {
       },
     ]);
 
-    // 4. Tạo 2 Hợp đồng đúng schema hiện tại (room, tenant, landlord, rent, status)
     const [contract1, contract2] = await Contract.insertMany([
       {
         room: room101._id,
@@ -140,7 +130,6 @@ const runSeed = async () => {
       },
     ]);
 
-    // 5. Tạo Hóa đơn mẫu (đã thu + chưa thu để vẽ biểu đồ 12 tháng & bảng phòng nợ)
     const invoices = [];
     for (let m = 1; m <= 10; m += 1) {
       invoices.push({
@@ -171,7 +160,6 @@ const runSeed = async () => {
     }
     await Invoice.insertMany(invoices);
 
-    // 6. Tạo Yêu cầu sửa chữa mẫu đủ 3 trạng thái
     await MaintenanceRequest.insertMany([
       {
         roomId: room101._id,

@@ -9,7 +9,6 @@ const MaintenanceForm = ({ rooms = [], onSubmit, isSubmitting }) => {
   const [image, setImage] = useState(null);
   const [localError, setLocalError] = useState('');
 
-  // Tự động chọn phòng đầu tiên khi tải xong danh sách phòng của người thuê
   useEffect(() => {
     if (rooms.length > 0 && !rooms.some((r) => r._id === selectedRoomId)) {
       setSelectedRoomId(rooms[0]._id);

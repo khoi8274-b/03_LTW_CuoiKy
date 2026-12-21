@@ -15,7 +15,6 @@ const TenantMaintenancePage = () => {
   const [submitting, setSubmitting] = useState(false);
   const [feedback, setFeedback] = useState({ type: '', text: '' });
 
-  // Lấy danh sách các phòng người thuê đang có hợp đồng hiệu lực (từ TV4)
   useEffect(() => {
     const fetchMyRooms = async () => {
       try {
@@ -26,7 +25,6 @@ const TenantMaintenancePage = () => {
           .map((c) => c.room || c.roomId)
           .filter(Boolean);
 
-        // Loại bỏ trùng lặp phòng nếu có
         const uniqueRooms = Array.from(
           new Map(activeRooms.map((r) => [r._id, r])).values()
         );
